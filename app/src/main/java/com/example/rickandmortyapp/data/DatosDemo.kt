@@ -1,7 +1,11 @@
 package com.example.rickandmortyapp.data
 
 import com.example.rickandmortyapp.R
+import com.example.rickandmortyapp.model.EstadisticasPerfil
+import com.example.rickandmortyapp.model.OpcionPerfil
 import com.example.rickandmortyapp.model.Producto
+import com.example.rickandmortyapp.model.TipoOpcionPerfil
+import com.example.rickandmortyapp.model.Usuario
 
 /**
  * Datos locales para la demo.
@@ -51,4 +55,28 @@ val productosDemo = listOf(
         descripcion = "Existe para ayudar",
         precio = "14,99 €"
     )
+)
+
+
+/**
+ * Datos locales del perfil (antes estaban escritos dentro de PantallaPerfil).
+ */
+val usuarioDemo = Usuario(
+    nombre = "Morty Smith",
+    email = "morty@citadel.com",
+    avatar = R.drawable.morty_smith
+)
+
+val estadisticasDemo = EstadisticasPerfil(
+    pedidos = 12,
+    favoritos = 5,
+    puntos = 340
+)
+
+val opcionesPerfilDemo = listOf(
+    OpcionPerfil(TipoOpcionPerfil.PEDIDOS, "Mis pedidos", "Consulta tus compras"),
+    OpcionPerfil(TipoOpcionPerfil.FAVORITOS, "Favoritos", "Personajes guardados"),
+    OpcionPerfil(TipoOpcionPerfil.DIRECCIONES, "Direcciones", "Tierra C-137"),
+    OpcionPerfil(TipoOpcionPerfil.METODOS_PAGO, "Metodos de pago", "Tarjeta acabada en 4242"),
+    OpcionPerfil(TipoOpcionPerfil.AJUSTES, "Ajustes", "Notificaciones y privacidad"),
 )

@@ -36,9 +36,14 @@ private val VerdePortal = Color(0xFF97CE4C)
 private val VerdeOscuro = Color(0xFF2B6E1F)
 private val AzulRick = Color(0xFF00B5CC)
 
-/// PANTALLA DE INICIO (solo diseño, todavía sin navegación)
+/// PANTALLA DE INICIO (vista sin estado: recibe los textos y emite el click)
 @Composable
-fun PantallaInicio(onComenzarClick: () -> Unit = {}) {
+fun PantallaInicio(
+    titulo: String = "Rick\nand Morty",
+    subtitulo: String = "Viaja entre dimensiones",
+    textoBoton: String = "Comenzar",
+    onComenzarClick: () -> Unit = {}
+) {
     // Box nos permite apilar capas: imagen -> degradado -> contenido
     Box(
         modifier = Modifier.fillMaxSize()
@@ -79,10 +84,10 @@ fun PantallaInicio(onComenzarClick: () -> Unit = {}) {
             verticalArrangement = Arrangement.SpaceBetween
         ) {
             // Título principal
-            TituloRickAndMorty()
+            TituloRickAndMorty(titulo = titulo, subtitulo = subtitulo)
 
             // Botón "Comenzar"
-            BotonComenzar(onClick = onComenzarClick)
+            BotonComenzar(texto = textoBoton, onClick = onComenzarClick)
         }
     }
 }
@@ -94,7 +99,7 @@ fun PreviewPantallaInicio() {
 }
 
 @Composable
-fun TituloRickAndMorty() {
+fun TituloRickAndMorty(titulo: String, subtitulo: String) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -102,7 +107,7 @@ fun TituloRickAndMorty() {
 
         // "Rick and Morty" en verde con sombra azul, estilo de la serie
         Text(
-            text = "Rick\nand Morty",
+            text = titulo,
             textAlign = TextAlign.Center,
             style = TextStyle(
                 color = VerdePortal,
@@ -121,7 +126,7 @@ fun TituloRickAndMorty() {
 
         // Subtítulo pequeño
         Text(
-            text = "Viaja entre dimensiones",
+            text = subtitulo,
             color = Color.White.copy(alpha = 0.85f),
             fontSize = 16.sp,
             fontWeight = FontWeight.Medium,
@@ -131,7 +136,7 @@ fun TituloRickAndMorty() {
 }
 
 @Composable
-fun BotonComenzar(onClick: () -> Unit) {
+fun BotonComenzar(texto: String, onClick: () -> Unit) {
     Button(
         onClick = onClick,
         modifier = Modifier
@@ -146,7 +151,7 @@ fun BotonComenzar(onClick: () -> Unit) {
         elevation = ButtonDefaults.buttonElevation(defaultElevation = 8.dp)
     ) {
         Text(
-            text = "Comenzar",
+            text = texto,
             fontSize = 20.sp,
             fontWeight = FontWeight.Bold
         )
